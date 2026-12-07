@@ -1,0 +1,99 @@
+# KothPlugin configuration
+# Koths themselves (region, times, rewards ...) are stored in koths.yml and edited with /koth menu.
+# Colors: all texts (messages, prefix, wand, display names) support MiniMessage:
+#   <red>, <#FF8800>, <gradient:#2D6BFF:#FF5555>text</gradient>, <bold>, <reset> ...
+# Legacy codes still work, but only &8 (dark gray) and &f (white) - other legacy colors become &f.
+
+prefix: "&8[&fKOTH&8] &f"
+
+# Wand used to mark the KOTH area (left click = pos 1, right click = pos 2). Get it with /koth wand.
+wand:
+  material: BLAZE_ROD
+  name: "&f&lKOTH Wand"
+  lore:
+    - "&8Left-click a block: &fpos 1"
+    - "&8Right-click a block: &fpos 2"
+
+# Command used for "crate key" rewards (/koth reward key ... and the menu button).
+# %key% = crate id (see /ncrates list), %amount% = amount, %player% = winner.
+# Uses the NeptunCore crates. Keys are virtual if the crate allows it (key mode VIRTUAL or BOTH),
+# otherwise a key item is given. To use ExcellentCrates instead:
+#   crate-key-command: "excellentcrates key give %player% %key% %amount%"
+crate-key-command: "ncrates key give %player% %key% %amount%"
+
+# Fixed start times (e.g. every day at 12:30, every Saturday at 17:40).
+# Set them per KOTH with:  /koth schedule <name> add <HH:mm> [days]
+#   /koth schedule hill add 12:30            -> every day at 12:30
+#   /koth schedule hill add 17:40 sat        -> every Saturday at 17:40
+#   /koth schedule hill add 18:00 mon-fri    -> Monday to Friday at 18:00
+#   /koth schedule hill add 20:15 sat,sun    -> Saturday and Sunday (or: weekend)
+#   /koth schedule hill add hourly           -> every full hour (00:00, 01:00, 02:00 ... 23:00)
+#   /koth schedule hill add hourly:1-3,12-23 -> only at these full hours (1, 2, 3 and 12 to 23 o'clock)
+#   /koth schedule hill add hourly:12-23 sat -> every full hour from 12:00 to 23:00, only on Saturdays
+#   /koth schedule hill list | remove <number|all>
+# Days: mon tue wed thu fri sat sun (German names like samstag work too), mon-fri, weekdays, weekend, daily.
+# A KOTH can have several times, and can be combined with the interval (the earliest one wins).
+schedule:
+  # Time zone the times above are meant in. "system" = the server's own time zone.
+  timezone: "Europe/Berlin"
+
+# Defaults for newly created koths
+defaults:
+  capture-seconds: 300
+  max-duration-seconds: 1800
+  rewards: []
+
+# Boss bar (progress bar at the top). Turn it on per KOTH in /koth menu (settings -> Boss bar).
+# Color, style and title can be changed per KOTH in the menu, too.
+bossbar:
+  show-to: all        # all = every player, world = players in the KOTH world, zone = only players inside the zone
+  title: "&f%koth% &8| &f%status% &8| &f%time%"   # placeholders: %koth% %status% %time% %player%
+
+# Texts returned by the PlaceholderAPI placeholders (for the TAB scoreboard)
+placeholders:
+  none: "-"
+  disabled: "Disabled"
+  idle: "Idle"
+  empty: "Empty"
+  capturing: "Capturing"
+  contested: "Contested"
+
+messages:
+  usage: "Usage: /koth [menu|list|info|wand|create|delete|start|stop|toggle|enable|disable|tp|setregion|coords|world|display|set|schedule|reward|reload]"
+  no-permission: "You do not have permission."
+  players-only: "Only players can do this."
+  unknown-koth: "KOTH &f%name% &fdoes not exist."
+  invalid-name: "Invalid name (letters, numbers and - only, max 24 characters)."
+  exists: "A KOTH with this name already exists."
+  created: "KOTH &f%koth% &fcreated."
+  deleted: "KOTH &f%koth% &fdeleted."
+  started: "&f%koth% &fhas started! Stand alone in the zone for &f%time% &fto win."
+  stopped: "&f%koth% &fwas stopped."
+  stopped-disabled: "&f%koth% &fwas stopped (disabled)."
+  timeout: "&f%koth% &fended without a winner."
+  capturing: "&f%player% &fis now capturing &f%koth%&f!"
+  won: "&f%player% &fcaptured &f%koth% &fand won the rewards!"
+  no-region: "This KOTH has no region (or its world is not loaded)."
+  no-world: "The world of this KOTH is not loaded."
+  global-disabled: "The KOTH system is turned off. Use /koth toggle."
+  koth-disabled: "This KOTH is disabled."
+  koth-disabled-now: "KOTH &f%koth% &fis now disabled."
+  koth-enabled: "KOTH &f%koth% &fis now enabled."
+  already-running: "This KOTH is already running."
+  pos1: "Position 1 set: &f%x%, %y%, %z%"
+  pos2: "Position 2 set: &f%x%, %y%, %z%"
+  no-selection: "Select two corners with the KOTH wand first (/koth wand)."
+  region-set: "Region of &f%koth% &fupdated."
+  wand-given: "You got the KOTH wand."
+  toggled-on: "KOTH system turned &fON&f."
+  toggled-off: "KOTH system turned &fOFF&f. Running koths were stopped."
+  reloaded: "Config and koths reloaded."
+  capturing-bar: "&f%koth% &8| &fCapturing: &f%time%"
+  contested-bar: "&f%koth% &8| &fContested!"
+  prompt-create: "Type the name for the new KOTH in chat (or 'cancel')."
+  prompt-display: "Type the new display name in chat (or 'cancel')."
+  prompt-reward: "Type a reward command in chat, %player% = winner (or 'cancel')."
+  prompt-key: "Type the crate key id and optional amount, e.g. &fhill 1 &f(crate id, amount; or 'cancel')."
+  prompt-actionbar: "Type the action bar text in chat. MiniMessage allowed, e.g. <#FF8800>%koth% <white>%time%. Placeholders: %koth% %time% %player%. Type 'default' to reset (or 'cancel')."
+  prompt-bossbar: "Type the boss bar title in chat. MiniMessage allowed. Placeholders: %koth% %status% %time% %player%. Type 'default' to reset (or 'cancel')."
+  cancelled: "Cancelled."

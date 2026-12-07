@@ -1,0 +1,112 @@
+# NeptunTab - Tab-Liste (Header/Footer), Gruppen und Seitenleiste.
+#
+# Suchreihenfolge fuer jeden Wert (header, footer, sidebar.enabled/title/lines):
+#   1. plugins/NeptunCore/simpleverse/worlds/<welt>/tab.yml   (deine Datei pro Welt, wird automatisch angelegt)
+#   2. worlds.<welt> hier in dieser Datei
+#   3. groups.<gruppe>, dann default
+# Innerhalb jeder Ebene gewinnt zuerst die Gruppe (groups.<gruppe>), dann die Ebene selbst.
+# Nether und End nutzen die Dateien ihrer Haupt-Welt (z.B. pvp_nether -> pvp).
+#
+# Platzhalter: <player> <rank> <group> <prefix> <world> <dimension> <online> <world-online> <max> <ping> <time> <x> <y> <z>
+# Mit PlaceholderAPI geht zusaetzlich z.B. %clan_tag%. Farben im MiniMessage-Format, z.B. <gradient:#00cfff:#ffffff>.
+
+refresh-ticks: 40
+
+# true = in der Tab-Liste sieht man nur Spieler aus der gleichen Welt (Nether/End der Welt zaehlen dazu)
+separate-lists: true
+
+# Spieler in der Tab-Liste nach Gruppe sortieren (Reihenfolge von groups unten, oberste Gruppe zuerst)
+sort-by-group: true
+
+# Wo erscheint der Prefix?  team = in der Tab-Liste UND ueber dem Kopf | list = nur in der Tab-Liste | off = nirgends
+prefix-mode: team
+
+# Gruppen. Reihenfolge = Prioritaet: Die ERSTE Gruppe, fuer die der Spieler die Berechtigung "group.<name>" hat
+# (LuckPerms-Gruppe), gilt. Der Gruppenname muss genau der LuckPerms-Gruppe entsprechen.
+# Pro Gruppe moeglich: display, prefix, name-color, header, footer, sidebar (alles optional)
+groups:
+  owner:
+    display: "Owner"
+    prefix: "<dark_red><bold>OWNER</bold> <dark_gray>| "
+    name-color: dark_red
+  admin:
+    display: "Admin"
+    prefix: "<red>ADMIN <dark_gray>| "
+    name-color: red
+  moderator:
+    display: "Mod"
+    prefix: "<gold>MOD <dark_gray>| "
+    name-color: gold
+  supporter:
+    display: "Supporter"
+    prefix: "<blue>SUP <dark_gray>| "
+    name-color: blue
+  platin:
+    display: "Platin"
+    prefix: "<aqua>PLATIN <dark_gray>| "
+    name-color: aqua
+  titan:
+    display: "Titan"
+    prefix: "<light_purple>TITAN <dark_gray>| "
+    name-color: light_purple
+  astat:
+    display: "Astat"
+    prefix: "<yellow>ASTAT <dark_gray>| "
+    name-color: yellow
+  astro:
+    display: "Astro"
+    prefix: "<green>ASTRO <dark_gray>| "
+    name-color: green
+  lunar:
+    display: "Lunar"
+    prefix: "<white>LUNAR <dark_gray>| "
+    name-color: white
+  neptun:
+    display: "Neptun"
+    prefix: "<dark_aqua>NEPTUN <dark_gray>| "
+    name-color: dark_aqua
+
+# Standard fuer alle Welten und Gruppen
+default:
+  header:
+    - "<gradient:#00cfff:#ffffff><bold>NEPTUN SMP</bold></gradient>"
+    - "<gray>Willkommen <white><player></white>!"
+  footer:
+    - "<gray>Welt: <aqua><world>"
+    - "<gray>Online: <white><world-online>/<max> <dark_gray>| <gray>Ping: <white><ping>ms"
+  sidebar:
+    enabled: true
+    title: "<gradient:#00cfff:#ffffff><bold>NEPTUN</bold></gradient>"
+    lines:
+      - "<gray>Name: <white><player>"
+      - "<gray>Rang: <white><rank>"
+      - " "
+      - "<gray>Welt: <aqua><world>"
+      - "<gray>Online: <white><world-online>/<max>"
+      - "<gray>Ping: <white><ping>ms"
+      - "  "
+      - "<aqua>neptunsmp.de"
+
+# Eigene Werte pro Welt (alternativ eine Datei worlds/<welt>/tab.yml im SimpleVerse-Ordner benutzen)
+worlds:
+  lobby:
+    header:
+      - "<gradient:#00cfff:#ffffff><bold>NEPTUN LOBBY</bold></gradient>"
+      - "<gray>Spieler: <white><player>"
+    footer:
+      - "<aqua>Viel Spass!"
+  pvp:
+    header:
+      - "<gradient:#ff3333:#ffaa00><bold>NEPTUN PVP</bold></gradient>"
+    footer:
+      - "<gray>Online: <white><world-online>/<max>"
+    sidebar:
+      title: "<gradient:#ff3333:#ffaa00><bold>PVP</bold></gradient>"
+      lines:
+        - "<gray>Name: <white><player>"
+        - "<gray>Rang: <white><rank>"
+        - " "
+        - "<red>/duel <gray>Spieler"
+        - "<red>/party <gray>create"
+        - "  "
+        - "<gray>Im PvP: <white><world-online>"

@@ -1,0 +1,9 @@
+# NeptunGuard
+
+# Owners are always OP and can only be de-opped by themselves or by the console.
+# Change this list from the console: /nrules owner add <name>
+owners:
+  - WhyNeptun
+
+# Per-world settings. Use /nrules in game, no need to edit this by hand.
+worlds: {}

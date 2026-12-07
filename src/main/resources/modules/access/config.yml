@@ -1,0 +1,8 @@
+# NeptunAccess
+# A category is a group of worlds (for example lobby, smp, pvp).
+# Non-OP players can only use commands of plugins you allowed for the category of their world.
+# Everything is OFF until you switch it on in /naccess. New plugins and new categories start with nothing allowed.
+# Commands a player cannot use are also hidden from tab completion.
+# "Minecraft" means the built-in commands (and plugins that register their commands in a special way).
+# Edit this in game with /naccess, not by hand.
+categories: {}

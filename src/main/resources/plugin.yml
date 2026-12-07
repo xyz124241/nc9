@@ -1,0 +1,383 @@
+name: NeptunCore
+version: 1.0.0
+main: de.neptun.core.NeptunCore
+api-version: '1.21'
+author: Neptun
+description: 'Neptun All-in-One (Core): Access, Book, Chat, Crates, Guard, SimpleVerse, TAB, Worlds, Spawn/Homes/RTP, Worth, AH, Trade, Social, MiniSk, Messages, Command-Whitelist, Clans, Pets, PvP, KOTH.'
+softdepend:
+- LuckPerms
+- Multiverse-Core
+- PlaceholderAPI
+- PlayerPoints
+- TAB
+- Vault
+- ExcellentCrates
+commands:
+  ncw:
+    description: Command-Whitelist und Rechte pro LuckPerms-Rang.
+    usage: /ncw [gui|list|info|allow|deny|perm|...]
+  nm:
+    description: Neptune Messages - farbige Server-Nachrichten senden.
+    usage: /nm [Text]
+    aliases:
+    - neptunemessages
+  nworld:
+    description: Features pro Welt an/aus (pvp, clans, homes ...) im Menue
+    usage: /nworld [world]
+    permission: neptun.admin
+  neptun:
+    description: NeptunCore Verwaltung (Module anzeigen, Konfiguration neu laden).
+    usage: /neptun [reload]
+    permission: neptun.admin
+  spawn:
+    description: Teleport to this world's spawn.
+    usage: /spawn
+  setspawn:
+    description: Set this world's spawn.
+    usage: /setspawn
+    permission: neptun.setspawn
+  home:
+    description: Open home menu or teleport to a home.
+    usage: /home [name]
+  sethome:
+    description: Save a home.
+    usage: /sethome <name>
+  delhome:
+    description: Open home deletion menu or delete a named home.
+    usage: /delhome [name]
+  rtp:
+    description: Random teleport in the world you are in (5s wait, cooldown per rank).
+    usage: /rtp
+  worth:
+    description: Zeigt den Wert aller Items
+    usage: /worth <money|neptuns> [hand|Suchbegriff]
+  sell:
+    description: Items verkaufen
+    usage: /sell <money|neptuns> [hand|all]
+  shop:
+    description: Items kaufen
+    usage: /shop <money|neptuns> [Suchbegriff]
+  neptunworth:
+    description: Verwaltung von NeptunWorth
+    usage: /neptunworth <reload|set>
+    aliases:
+    - nw
+  ah:
+    description: Opens the Neptun auction house.
+    usage: /ah [sell <price> <money|neptuns>|history]
+  trade:
+    description: Trade with another player.
+    usage: /trade <player|accept|deny|cancel|money|neptuns>
+  friends:
+    description: Open your friends menu or manage friends
+    aliases:
+    - friend
+    - frinds
+    - frineds
+    usage: /friends
+  settings:
+    description: Open your personal settings
+    aliases:
+    - setting
+    - setings
+    usage: /settings
+  friendsread:
+    description: Read saved friend messages
+    usage: /friends read
+  friendsgive:
+    description: Send or view friend gifts
+    usage: /friends give <player|see|see history>
+  minisk:
+    description: Reload MiniSk scripts
+    usage: /minisk reload
+    permission: minisk.admin
+  discord:
+    description: Sends the Discord link privately
+    aliases:
+    - dc
+    usage: /discord
+  store:
+    description: Sends the store links privately
+    usage: /store
+  naccess:
+    description: Plugin and command access menu
+    usage: /naccess [reload]
+    aliases:
+    - access
+    permission: neptunaccess.admin
+  book:
+    description: Create, edit and delete book commands
+    usage: /book <add|edit|delete|list> [name]
+    permission: neptunbook.admin
+  nchat:
+    description: Open the chat protection menu
+    usage: /nchat [reload]
+    permission: neptunchat.admin
+  ncrates:
+    description: Crates - Menue, Keys (Item und virtuell), Zauberstab, Vorschau
+    usage: /ncrates [menu|list|keys|key|wand|preview|create|delete|reload]
+    aliases:
+    - crates
+  nguard:
+    description: World rules menu
+    usage: /nguard [revive <player>|owner <add|remove|list> <name>]
+    permission: neptunguard.admin
+  survival:
+    description: Game mode survival (rank allowed in /nrank)
+    usage: /survival [player]
+  creative:
+    description: Game mode creative (rank allowed in /nrank)
+    usage: /creative [player]
+  spec:
+    description: Game mode spectator (rank allowed in /nrank)
+    usage: /spec [player]
+    aliases:
+    - spectator
+  adventure:
+    description: Game mode adventure (rank allowed in /nrank)
+    usage: /adventure [player]
+  tempmute:
+    description: Mute a player for some time
+    usage: /tempmute <player> <time> [reason]
+  unmute:
+    description: Unmute a player
+    usage: /unmute <player>
+  tp2:
+    description: Teleport yourself to a player (not him to you)
+    usage: /tp2 <player>
+  nop:
+    description: Menu - who is op in which world
+    usage: /nop
+  nrank:
+    description: Menu - ranks for worlds and game modes
+    usage: /nrank
+  death:
+    description: Hardcore - let a dead player enter hardcore worlds again
+    usage: /death reset <name>
+    permission: neptunguard.admin
+  nguardregion:
+    description: Region menu
+    usage: /nguardregion [wand|worlds]
+    aliases:
+    - rg
+    permission: neptunguard.admin
+  ntab:
+    description: NeptunTab Verwaltung
+    usage: /ntab [reload|info|board]
+  clan:
+    description: Clan-Befehl
+    usage: /clan
+  np:
+    description: NeptunPets - Pet-Menue (nur OP).
+    usage: /np [Mob] [Variante] | /np name | /np remove
+    aliases:
+    - neptunpets
+  koth:
+    description: KOTH (King of the Hill)
+    usage: /koth
+    aliases:
+    - koths
+  duel:
+    description: Duelle (herausfordern, annehmen, verwalten)
+    usage: /duel <Spieler> | /duel accept <Spieler> | /duel leave
+  party:
+    description: Party-System
+    usage: /party [create|delete|invite|accept|kick|leave]
+  pvpadmin:
+    description: "PvP-Admin: gamemode, add/remove/list/clear, area, setspawn, on/off/toggle, status, stats"
+    usage: /pvpadmin <gamemode|add|remove|list|clear|area|setspawn|clearspawn|on|off|toggle|status|stats>
+    permission: pvp.admin
+    aliases:
+    - pvpa
+    - ppvp
+    - pvpp
+  kitroom:
+    description: Kitroom oeffnen
+    usage: /kitroom
+  admin-kitman-kitroom:
+    description: Kitroom bearbeiten (Admin)
+    usage: /admin-kitman-kitroom
+    permission: pvp.admin
+  kits:
+    description: Eigene Kits speichern, waehlen, ausruesten
+    usage: /kits <save|delete|select|equip|list> [name]
+  trash:
+    description: Muelleimer
+    usage: /trash
+  stats:
+    description: PvP Kills, Tode, Duell-Ergebnisse
+    usage: /stats [Spieler]
+  pvptop:
+    description: PvP-Bestenliste
+    usage: /pvptop [kills|deaths|kd|streak|wins|losses]
+  lobby:
+    description: Go to the lobby
+  smp:
+    description: Go to the SMP
+  pvp:
+    description: Go to the PvP world
+  mv:
+    description: World management (admins) / go to a world (everyone)
+    aliases:
+    - sv
+    - simpleverse
+  mvtp:
+    description: Teleport to a world
+    aliases:
+    - move
+    - wtp
+    permission: simpleverse.tp
+  svtp:
+    description: Go to a world
+    permission: simpleverse.svtp
+  tp:
+    description: Teleport (also to worlds)
+    aliases:
+    - teleport
+    permission: simpleverse.tp
+  setlobby:
+    description: Set the lobby
+    permission: simpleverse.admin
+permissions:
+  pvp.admin:
+    description: PvP-Admin (Duelle, Areas, Kitroom bearbeiten)
+    default: op
+  koth.admin:
+    default: op
+  neptun.pvp.admin:
+    default: op
+  neptun.chatitem:
+    default: true
+  ncw.admin:
+    default: op
+  neptunemessages.use:
+    default: op
+  neptun.setspawn:
+    default: op
+  neptun.admin:
+    default: op
+  neptun.bypass.cooldown:
+    default: op
+  neptun.bypass.dimension:
+    default: op
+  neptun.rank.member:
+    default: true
+  neptun.rank.platin:
+    default: false
+  neptun.rank.titan:
+    default: false
+  neptun.rank.astat:
+    default: false
+  neptun.rank.astro:
+    default: false
+  neptun.rank.lunar:
+    default: false
+  neptun.rank.neptun:
+    default: false
+  neptunworth.worth:
+    default: true
+  neptunworth.sell:
+    default: true
+  neptunworth.sell.all:
+    default: true
+  neptunworth.shop:
+    default: true
+  neptunworth.admin:
+    default: op
+  neptunah.use:
+    default: true
+  neptunah.sell:
+    default: true
+  neptunah.admin:
+    default: op
+  neptunah.limit.member:
+    default: true
+  neptunah.limit.platin:
+    default: false
+  neptunah.limit.titan:
+    default: false
+  neptunah.limit.astat:
+    default: false
+  neptunah.limit.astro:
+    default: false
+  neptunah.limit.lunar:
+    default: false
+  neptunah.limit.neptun:
+    default: false
+  neptuntrade.use:
+    default: true
+  neutronsocial.admin:
+    default: op
+  minisk.admin:
+    default: op
+  neptunaccess.admin:
+    description: Use the access menu
+    default: op
+  neptunaccess.bypass:
+    description: Can use every command everywhere
+    default: op
+  neptunbook.admin:
+    description: Manage the book commands
+    default: op
+  neptunchat.admin:
+    description: Use /nchat
+    default: op
+  neptunchat.bypass:
+    description: Not affected by the spam limit and word filter
+    default: op
+  neptun.staff.admin:
+    description: Use /nop and /nrank
+    default: false
+  neptun.tempmute:
+    description: Use /tempmute and /unmute
+    default: op
+  neptun.tp2:
+    description: Use /tp2
+    default: op
+  neptun.gm.survival:
+    description: /survival
+    default: false
+  neptun.gm.creative:
+    description: /creative
+    default: false
+  neptun.gm.spectator:
+    description: /spec
+    default: false
+  neptun.gm.adventure:
+    description: /adventure
+    default: false
+  neptun.worldfeatures.bypass:
+    description: Ignore the per-world feature switches (/nworld)
+    default: false
+  neptuncrates.admin:
+    description: Manage crates, give keys, use the crate wand
+    default: op
+  neptuncrates.keys:
+    description: Show your own virtual keys (/ncrates keys)
+    default: true
+  neptunguard.admin:
+    description: Use the menus
+    default: op
+  neptunguard.bypass:
+    description: Ignore region protection
+    default: op
+  neptuntab.admin:
+    default: op
+  neptunworlds.admin:
+    description: Use /setspawn
+    default: op
+  neptunworlds.bypass:
+    description: Ignore blocked commands
+    default: false
+  simpleverse.admin:
+    default: op
+  simpleverse.owner:
+    default: false
+  simpleverse.tp:
+    default: op
+  simpleverse.tp.others:
+    default: op
+  simpleverse.lobby:
+    default: true
+  simpleverse.svtp:
+    default: true

@@ -1,0 +1,31 @@
+# SimpleVerse configuration
+# Worlds, spawns, portals and the lobby are stored in worlds.yml / portals.yml and set via /mv.
+
+# LuckPerms group that may do everything in every world (also without op).
+# Owners are always op in every world.
+owner-group: owner
+
+# Always spawn in the lobby (/setlobby) when joining the server. Switch in game: /mv joinlobby on|off
+join-lobby: true
+
+# Automatic info messages (teleported, world closed, ...). Off = SimpleVerse stays silent.
+messages: false
+
+# Chat is only visible inside the same world
+separate-chat: true
+
+# Commands of RTP plugins (e.g. BetterRTP) that are blocked in disabled Nether/End worlds
+rtp-commands: [rtp, wild, betterrtp]
+
+# Default for newly registered worlds: "last" (last location) or "spawn" (always spawn)
+# Per world: /mv <world> alwaysspawn  or  /mv <world> lastlogout
+default-mode: last
+
+# Default gamemode if a world has none of its own
+default-gamemode: SURVIVAL
+
+# Worlds that should share inventory/op/gamemode (default: every world separate).
+# Example: Nether and End share their state with "world":
+state-groups: {}
+#  world_nether: world
+#  world_the_end: world

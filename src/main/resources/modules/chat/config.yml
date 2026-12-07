@@ -1,0 +1,21 @@
+# NeptunChat - everything here can also be changed in game with /nchat
+
+spam:
+  enabled: true
+  # How often the same message may be sent in a row
+  max-repeats: 2
+  # After that the player has to wait this long (seconds) before sending it again
+  cooldown-seconds: 120
+
+blocked-words:
+  enabled: true
+  # Whole words or phrases (lowercase). Edit them in /nchat -> Blocked words
+  list:
+    - fuck
+    - shit
+    - bitch
+    - idiot
+    - arschloch
+    - hurensohn
+    - wichser
+    - fotze

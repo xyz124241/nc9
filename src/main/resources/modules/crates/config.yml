@@ -1,0 +1,377 @@
+# NeptunCore - Crates
+# Alles hier ist anpassbar. Texte koennen MiniMessage (<red>, <#FF8800>, <gradient:#2D6BFF:#FF5555>Text</gradient>,
+# <bold> ...) und die alten &-Farbcodes (&a, &l, &#RRGGBB) benutzen.
+# Die Crates selbst (Ort, Belohnungen, Partikel, Keys) stehen in crates.yml und werden mit /ncrates menu bearbeitet.
+# Virtuelle Keys stehen in keys.yml. Nach Aenderungen: /ncrates reload
+
+prefix: "<dark_gray>[<white>Crates<dark_gray>] <white>"
+
+# ---------------------------------------------------------------- Keys
+# Standard-Key fuer Crates ohne eigenes Key-Item. %crate% = Name der Crate.
+# Pro Crate kann im Menue (Keys) ein beliebiges Item als Key gewaehlt werden: Item aus dem Inventar ins Menue ziehen.
+key:
+  material: TRIPWIRE_HOOK
+  name: "<white>%crate% Key"
+  lore:
+    - "<gray>Rechtsklick auf die Crate zum Oeffnen"
+
+# ---------------------------------------------------------------- Zauberstab (Crate-Wand)
+# /ncrates wand [crate]   Rechtsklick auf einen Block = dieser Block wird die Crate.
+# Schleichen + Rechtsklick = Crate vom Block entfernen. Linksklick = zeigt, welche Crate dort ist.
+wand:
+  material: BLAZE_ROD
+  name: "<white><bold>Crate Wand <dark_gray>(%crate%)"
+  lore:
+    - "<dark_gray>Rechtsklick auf Block: <white>Crate hier setzen"
+    - "<dark_gray>Schleichen + Rechtsklick: <white>Crate entfernen"
+    - "<dark_gray>Linksklick auf Block: <white>Info"
+    - "<dark_gray>Ohne Crate: Rechtsklick auf eine Crate bindet den Stab"
+
+# ---------------------------------------------------------------- Standardwerte fuer NEUE Crates
+defaults:
+  particle: END_ROD
+  shape: RING            # RING HELIX SPIRAL SPHERE VORTEX PULSE RAIN BEAM ORBIT
+  animation: ROULETTE    # INSTANT ROULETTE SPARK
+  radius: 1.2
+  height: 2.0
+  speed: 1.0
+  density: 1             # 1 bis 5
+  color: WHITE           # nur fuer das DUST-Partikel: WHITE RED ORANGE YELLOW LIME AQUA BLUE PURPLE PINK BLACK oder #RRGGBB
+  dust-size: 1.2
+  key-mode: BOTH         # PHYSICAL = nur Item-Key, VIRTUAL = nur virtueller Key, BOTH = beides
+  broadcast: false       # Gewinn im Chat ansagen
+
+# ---------------------------------------------------------------- Effekte / Vorschau
+effects:
+  view-distance: 40      # Partikel nur, wenn ein Spieler naeher als so viele Bloecke ist
+  tick-interval: 2       # alle wie viele Ticks ein Partikel-Bild gezeichnet wird (hoeher = weniger Last)
+preview:
+  seconds: 6             # so lange zeigt die Partikel-Vorschau den Effekt vor dir
+
+# ---------------------------------------------------------------- Sounds (Name aus der Sound-Liste, none = aus)
+sounds:
+  volume: 1.0
+  roulette: UI_BUTTON_CLICK
+  win: ENTITY_PLAYER_LEVELUP
+  no-key: ENTITY_VILLAGER_NO
+
+# ---------------------------------------------------------------- Menues
+# Jeder Knopf: material, name, lore, slot (0 = oben links). Platzhalter siehe Texte.
+# Platzhalter bei Crates: %crate% %id% %rewards% %state% %place% %particle% %shape% %animation% %mode% %cost%
+#   %cooldown% %permission% %color% %size% %radius% %height% %density% %speed% %broadcast% %anyitem%
+menu:
+  filler: GRAY_STAINED_GLASS_PANE
+  roulette-pointer: HOPPER
+  titles:
+    list: "Crates (%page%/%pages%)"
+    crate: "Crate: %crate%"
+    effects: "Look: %crate%"
+    particles: "Particles: %crate% (%page%/%pages%)"
+    keys: "Keys: %crate%"
+    rewards: "Rewards: %crate% (%page%/%pages%)"
+    preview: "%crate% rewards"
+    opening: "Opening %crate%"
+
+  # Anzeige der Belohnungen. %weight% %chance% (in Prozent) %command% %give%
+  rewards:
+    lore:
+      - ""
+      - "Gewicht: <white>%weight% <gray>(%chance%%)"
+      - "Befehl: <white>%command%"
+      - "Item geben: <white>%give%"
+      - ""
+      - "Linksklick: <white>+1 <gray>| Rechtsklick: <white>-1"
+      - "Shift: <white>+/- 10"
+      - "Zahlentaste: <white>Item geben an/aus"
+      - "F-Taste: <white>Befehl setzen"
+      - "Q-Taste: <white>entfernen"
+  preview:
+    lore:
+      - ""
+      - "Chance: <white>%chance%%"
+
+  items:
+    # --- Liste
+    crate-entry:
+      name: "<white><bold>%crate%"
+      lore:
+        - "Belohnungen: <white>%rewards%"
+        - "Ort: <white>%place%"
+        - "Status: <white>%state%"
+        - "Key-Modus: <white>%mode%"
+        - ""
+        - "Linksklick: <white>bearbeiten"
+        - "Rechtsklick: <white>Belohnungen ansehen"
+    prev-page:
+      name: "<white>Vorherige Seite"
+    next-page:
+      name: "<white>Naechste Seite"
+    list-wand:
+      name: "<white><bold>Crate Wand holen"
+      lore:
+        - "Ein Stab ohne Crate. Rechtsklick auf eine"
+        - "Crate bindet ihn, danach setzt er Bloecke."
+    list-reload:
+      name: "<white><bold>Neu laden"
+      lore:
+        - "config.yml und crates.yml neu laden"
+    new-crate:
+      name: "<white><bold>Neue Crate"
+      lore:
+        - "Klick, dann den Namen in den Chat schreiben"
+    list-close:
+      name: "<white><bold>Schliessen"
+    back:
+      name: "<white><bold>Zurueck"
+
+    # --- eine Crate
+    enabled-on:
+      name: "<white><bold>Crate: AN"
+      lore:
+        - "Klick: ausschalten"
+    enabled-off:
+      name: "<white><bold>Crate: AUS"
+      lore:
+        - "Klick: einschalten"
+    rename:
+      name: "<white><bold>Name aendern"
+      lore:
+        - "Jetzt: <white>%crate%"
+        - "Klick, dann den neuen Namen in den Chat schreiben"
+    place:
+      name: "<white><bold>Crate-Block setzen"
+      lore:
+        - "Ort: <white>%place%"
+        - "Linksklick: danach Rechtsklick auf einen Block"
+        - "Rechtsklick: Crate vom Block entfernen"
+    crate-wand:
+      name: "<white><bold>Zauberstab fuer diese Crate"
+      lore:
+        - "Rechtsklick auf Bloecke setzt die Crate dorthin"
+    look:
+      name: "<white><bold>Partikel & Aussehen"
+      lore:
+        - "Partikel: <white>%particle%"
+        - "Form: <white>%shape%"
+        - "Klick: Einstellungen"
+    animation:
+      name: "<white><bold>Oeffnen: %animation%"
+      lore:
+        - "Instant, Roulette oder Spark"
+        - "Linksklick: weiter, Rechtsklick: zurueck"
+    keys:
+      name: "<white><bold>Keys"
+      lore:
+        - "Modus: <white>%mode%"
+        - "Preis pro Oeffnen: <white>%cost%"
+        - "Klick: Key-Einstellungen"
+    rewards:
+      name: "<white><bold>Belohnungen (%rewards%)"
+      lore:
+        - "Items hinzufuegen und Chancen einstellen"
+    preview-rewards:
+      name: "<white><bold>Belohnungen ansehen"
+    preview-particles:
+      name: "<white><bold>Partikel ansehen"
+      lore:
+        - "Zeigt den Effekt vor dir (nur du siehst ihn)"
+    permission:
+      name: "<white><bold>Berechtigung zum Oeffnen"
+      lore:
+        - "Jetzt: <white>%permission%"
+        - "Klick: setzen, Rechtsklick: entfernen"
+    cooldown:
+      name: "<white><bold>Wartezeit: %cooldown%"
+      lore:
+        - "Linksklick: +5 s, Rechtsklick: -5 s"
+        - "Shift: 60 s Schritte"
+    broadcast:
+      name: "<white><bold>Gewinn ansagen: %broadcast%"
+      lore:
+        - "Schreibt jeden Gewinn in den Chat"
+    delete:
+      name: "<white><bold>Crate loeschen"
+      lore:
+        - "Shift-Klick zum Loeschen"
+
+    # --- Aussehen
+    fx-particle:
+      name: "<white><bold>Partikel: %particle%"
+      lore:
+        - "Klick: Liste. Dort Linksklick = ansehen,"
+        - "Rechtsklick = auswaehlen"
+    fx-shape:
+      name: "<white><bold>Form: %shape%"
+      lore:
+        - "Linksklick: weiter, Rechtsklick: zurueck"
+    fx-color:
+      name: "<white><bold>Farbe: %color%"
+      lore:
+        - "Nur fuer das DUST-Partikel"
+        - "Linksklick: weiter, Rechtsklick: zurueck"
+        - "Shift-Klick: eigene Farbe (#RRGGBB)"
+    fx-size:
+      name: "<white><bold>Partikel-Groesse: %size%"
+      lore:
+        - "Nur fuer das DUST-Partikel"
+        - "Links +0.2, Rechts -0.2, Shift +/- 1"
+    fx-radius:
+      name: "<white><bold>Radius: %radius%"
+      lore:
+        - "Links +0.1, Rechts -0.1, Shift +/- 0.5"
+    fx-height:
+      name: "<white><bold>Hoehe: %height%"
+      lore:
+        - "Links +0.1, Rechts -0.1, Shift +/- 0.5"
+    fx-density:
+      name: "<white><bold>Dichte: %density%"
+      lore:
+        - "Mehr Partikel pro Bild (1 bis 5)"
+        - "Linksklick: mehr, Rechtsklick: weniger"
+    fx-speed:
+      name: "<white><bold>Tempo: %speed%"
+      lore:
+        - "Links +0.1, Rechts -0.1, Shift +/- 0.5"
+    fx-preview:
+      name: "<white><bold>Vorschau"
+      lore:
+        - "Zeigt den Effekt vor dir (nur du siehst ihn)"
+
+    # --- Partikel-Liste
+    particle-entry:
+      name: "<white>%particle%"
+      lore:
+        - "Linksklick: ansehen"
+        - "Rechtsklick: auswaehlen"
+    particle-selected:
+      name: "<white><bold>%particle%"
+      lore:
+        - "Ausgewaehlt"
+        - "Linksklick: ansehen"
+    particle-help:
+      name: "<white><bold>Hilfe"
+      lore:
+        - "Linksklick auf ein Partikel: Vorschau vor dir"
+        - "Rechtsklick (oder Shift): auswaehlen"
+
+    # --- Keys
+    k-mode:
+      name: "<white><bold>Key-Modus: %mode%"
+      lore:
+        - "Physical: nur Key-Item"
+        - "Virtual: nur virtueller Key (Zaehler am Spieler)"
+        - "Both: beides, virtuelle Keys werden zuerst benutzt"
+        - "Klick: wechseln"
+    k-item:
+      lore:
+        - ""
+        - "Das ist der Key dieser Crate."
+        - "Item aus deinem Inventar hierher ziehen (oder"
+        - "anklicken) = wird der Key. Linksklick: Item in der"
+        - "Hand benutzen. Rechtsklick: Standard-Key."
+    k-name:
+      name: "<white><bold>Key-Name aendern"
+      lore:
+        - "Klick, dann den Namen in den Chat schreiben"
+    k-cost:
+      name: "<white><bold>Keys pro Oeffnen: %cost%"
+      lore:
+        - "Links +1, Rechts -1, Shift +/- 5"
+    k-any-on:
+      name: "<white><bold>Jedes gleiche Item ist Key: AN"
+      lore:
+        - "Auch Items, die so aussehen wie das Key-Item,"
+        - "oeffnen die Crate (nicht nur Keys vom Plugin)."
+    k-any-off:
+      name: "<white><bold>Jedes gleiche Item ist Key: AUS"
+      lore:
+        - "Nur Keys, die das Plugin erstellt hat, oeffnen."
+    k-give-item:
+      name: "<white><bold>Key-Item holen"
+      lore:
+        - "Klick: 1 Key, Shift-Klick: 16 Keys"
+    k-give-virtual:
+      name: "<white><bold>Virtuellen Key bekommen"
+      lore:
+        - "Linksklick: +1, Shift: +16"
+        - "Rechtsklick: -1, Shift: -16"
+    k-balance:
+      name: "<white><bold>Deine Keys"
+      lore:
+        - "Virtuell: <white>%virtual%"
+        - "Als Item: <white>%physical%"
+
+    # --- Belohnungen
+    add-hand:
+      name: "<white><bold>Item aus der Hand hinzufuegen"
+      lore:
+        - "Eine Kopie wird hinzugefuegt, du behaeltst dein Item"
+    rewards-help:
+      name: "<white><bold>Items hineinziehen"
+      lore:
+        - "Klicke ein Item in DEINEM Inventar an, oder"
+        - "lege ein Item vom Cursor auf dieses Menue:"
+        - "es wird als Belohnung hinzugefuegt (Kopie)."
+        - "Die Menge des Stapels bleibt erhalten."
+    preview-close:
+      name: "<white><bold>Schliessen"
+
+# ---------------------------------------------------------------- Nachrichten
+messages:
+  prompt-cancel-hint: " <dark_gray>(schreibe cancel zum Abbrechen)"
+  prompt-new: "Schreibe den Namen der neuen Crate in den Chat"
+  prompt-rename: "Schreibe den neuen Namen der Crate in den Chat (Farben erlaubt)"
+  prompt-permission: "Schreibe die Berechtigung zum Oeffnen (none = keine)"
+  prompt-color: "Schreibe eine Farbe: WHITE, RED, ORANGE, YELLOW, LIME, AQUA, BLUE, PURPLE, PINK, BLACK oder #RRGGBB"
+  prompt-key-name: "Schreibe den neuen Namen des Keys in den Chat (Farben erlaubt)"
+  prompt-reward-command: "Schreibe einen Befehl, %player% = Gewinner (none = keiner)"
+  word-on: "AN"
+  word-off: "AUS"
+  word-none: "keine"
+  word-not-placed: "nicht gesetzt"
+  no-permission: "<red>Dafuer hast du keine Berechtigung."
+  players-only: "Das geht nur als Spieler."
+  usage: "Nutzung: /ncrates [menu|list|keys|key|wand|preview|create|delete|reload]"
+  usage-key: "Nutzung: /ncrates key [give|take|set] [Spieler] [Crate] [Menge] [virtual|item]"
+  unknown-crate: "Die Crate <white>%name% <gray>gibt es nicht."
+  player-not-found: "Spieler <white>%name% <gray>nicht gefunden."
+  created: "Crate <white>%crate% <gray>erstellt."
+  deleted: "Crate <white>%crate% <gray>geloescht."
+  name-used: "Dieser Name ist leer oder schon vergeben."
+  delete-hint: "Shift-Klick zum Loeschen."
+  reloaded: "Config und Crates neu geladen."
+  hold-item: "Halte das Item in der Hand."
+  reward-added: "Belohnung hinzugefuegt."
+  key-item-set: "Key-Item gesetzt."
+  key-item-reset: "Der Standard-Key wird wieder benutzt."
+  placing-hint: "Rechtsklick auf den Block, der die Crate werden soll."
+  placed: "Crate <white>%crate% <gray>steht jetzt bei %x%, %y%, %z%."
+  crate-disabled: "Diese Crate ist ausgeschaltet."
+  crates-off-here: "Crates are turned off in this world."
+  no-open-permission: "<red>Du darfst diese Crate nicht oeffnen."
+  no-rewards: "Diese Crate hat noch keine Belohnungen."
+  cooldown: "Bitte warte noch <white>%seconds% s<gray>."
+  no-key: "Du brauchst <white>%cost% <gray>Key(s) fuer <white>%crate%<gray> (du hast %have%)."
+  won: "Du hast gewonnen: <white>%reward%"
+  broadcast-win: "<white>%player% <gray>hat aus <white>%crate% <gray>gewonnen: <white>%reward%"
+  key-given: "<white>%amount% <gray>%type%-Key(s) fuer <white>%crate% <gray>an <white>%player% <gray>gegeben."
+  key-given-self: "Du hast <white>%amount% <gray>%type%-Key(s) fuer <white>%crate% <gray>bekommen."
+  key-received: "Du hast <white>%amount% <gray>Key(s) fuer <white>%crate% <gray>bekommen (%type%)."
+  key-taken: "<white>%amount% <gray>virtuelle(n) Key(s) fuer <white>%crate% <gray>von <white>%player% <gray>genommen."
+  key-set: "<white>%player% <gray>hat jetzt <white>%amount% <gray>virtuelle Key(s) fuer <white>%crate%<gray>."
+  mode-mismatch: "Die Crate <white>%crate% <gray>hat den Key-Modus <white>%mode%<gray>, das passt nicht dazu."
+  keys-header: "Virtuelle Keys von <white>%player%<gray>:"
+  keys-none: "Keine virtuellen Keys."
+  keys-line: " <dark_gray>- <white>%crate%<gray>: <white>%amount%"
+  list-header: "<white>%count% <gray>Crate(s):"
+  list-line: " <dark_gray>- <white>%crate% <dark_gray>(%id%) <gray>Belohnungen: %rewards%, Keys: %mode%, %state%"
+  wand-given: "Du hast den Crate-Stab fuer <white>%crate% <gray>bekommen."
+  wand-given-unbound: "Du hast einen freien Crate-Stab. Rechtsklick auf eine Crate bindet ihn."
+  wand-bound: "Der Stab gehoert jetzt zur Crate <white>%crate%<gray>."
+  wand-unbound: "Der Stab hat noch keine Crate. Rechtsklick auf eine Crate bindet ihn."
+  wand-removed: "Crate <white>%crate% <gray>vom Block entfernt."
+  wand-info: "Hier ist die Crate <white>%crate% <dark_gray>(%id%)<gray>."
+  wand-nothing: "Hier ist keine Crate."
+  preview-start: "Vorschau von <white>%particle% <gray>fuer %seconds% Sekunden. Nur du siehst sie."
+  preview-unsupported: "Dieses Partikel geht auf dieser Server-Version nicht."
+  color-invalid: "Das ist keine gueltige Farbe."

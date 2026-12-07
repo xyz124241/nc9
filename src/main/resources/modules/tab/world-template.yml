@@ -1,0 +1,28 @@
+# Tab-Liste NUR fuer die Welt "%world%" (und ihr Nether/End).
+# Hier gilt alles vor plugins/NeptunCore/tab/config.yml. Nicht benoetigte Teile einfach loeschen.
+# Nach dem Aendern: /ntab reload
+# Platzhalter: <player> <rank> <group> <prefix> <world> <dimension> <online> <world-online> <max> <ping> <time> <x> <y> <z>
+
+header:
+  - "<gradient:#00cfff:#ffffff><bold>%world%</bold></gradient>"
+  - "<gray>Willkommen <white><player></white>!"
+footer:
+  - "<gray>Online hier: <white><world-online>"
+
+sidebar:
+  enabled: true
+  title: "<gradient:#00cfff:#ffffff><bold>%world%</bold></gradient>"
+  lines:
+    - "<gray>Name: <white><player>"
+    - "<gray>Rang: <white><rank>"
+    - " "
+    - "<gray>Online: <white><world-online>/<max>"
+
+# Eigene Tab-Liste/Sidebar nur fuer eine Gruppe in dieser Welt, z.B.:
+# groups:
+#   owner:
+#     header:
+#       - "<red>Owner-Ansicht"
+#     sidebar:
+#       lines:
+#         - "<red>Du bist Owner"

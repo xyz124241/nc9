@@ -1,0 +1,81 @@
+# PvpPlugin - Settings
+
+# Master switch. In game: /pvpadmin on|off   (parts: /pvpadmin toggle duel|party|kits|kitroom|trash|stats)
+enabled: true
+features:
+  duel: true
+  party: true
+  kits: true
+  kitroom: true
+  trash: true
+  stats: true
+
+match:
+  # true = you really die in a fight (death screen, counts as death). false = the old "fake" death
+  real-death: true
+  # Countdown seconds before a fight (players are frozen)
+  countdown-seconds: 3
+  # Seconds the winners stay in the arena after the fight ends
+  end-delay-seconds: 3
+
+duel:
+  # After how many seconds a challenge expires
+  challenge-timeout-seconds: 60
+  # true = In a duel mode only ONE fight can run at a time, even if it has several slots.
+  # false (new default) = as many fights at the same time as the mode has free slots
+  # (add slots: /pvpadmin gm edit <mode> slot add, then set spawn 1 and 2 of that slot)
+  one-match-per-mode: false
+
+party:
+  max-size: 8
+  invite-timeout-seconds: 60
+  # false = leader leaves party -> next player becomes leader
+  # true  = leader leaves party -> party is disbanded
+  disband-on-leader-leave: false
+
+kits:
+  max-per-player: 10
+  # true = /kits select equips the kit immediately (no need to die first)
+  equip-on-select: true
+  # true = When entering the PvP world the selected kit is equipped automatically
+  equip-on-enter: true
+
+spawn:
+  # true = When entering the PvP world (join/world change) you are teleported to the spawn set with /pvpadmin setspawn
+  teleport-on-enter: true
+
+world:
+  # The commands (/kitroom, /duel, /party, /kits, /trash) ONLY work in worlds added with
+  # /pvpadmin add (stand in the world and run it). If the list is empty:
+  #   false = the commands work in no world
+  #   true  = the commands work in all worlds
+  allow-all-when-empty: false
+
+area:
+  # Maximum size of a selected area (blocks)
+  max-blocks: 1000000
+  # How many blocks per server tick are checked while resetting (smaller = less lag, takes longer)
+  blocks-per-tick: 25000
+  # Send a message to the players in the world after a reset
+  announce: true
+  # On reset also remove items, arrows, pearls, XP orbs, TNT and falling blocks in the area
+  clear-entities: true
+
+death:
+  # Dead players respawn by themselves (in PvP worlds and fights)
+  auto-respawn: true
+
+# PvP only statistics (/stats, /pvptop). NOT the vanilla statistics of the server.
+stats:
+  count-duels: true
+  # every kill/death by players in the PvP worlds (/pvpadmin add)
+  count-everywhere: true
+
+rewards:
+  heal-on-kill: true
+  # hearts of absorption for the killer (0 = off)
+  absorption-hearts: 0
+  # also in duels? (usually not)
+  in-duels: false
+  # announce a kill streak in the world every N kills (0 = off)
+  streak-announce-every: 5

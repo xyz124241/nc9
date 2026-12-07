@@ -1,0 +1,30 @@
+# NeptunCore - Hauptkonfiguration
+# Jedes Modul hat zusätzlich eine eigene config.yml unter plugins/NeptunCore/<modul>/config.yml
+# Module an-/abschalten wirkt erst nach einem Server-Neustart.
+modules:
+  neptun: true         # /spawn /setspawn /home /sethome /delhome /rtp
+  worth: true          # /worth /sell /shop /neptunworth
+  ah: true             # /ah (Auktionshaus)
+  trade: true          # /trade (Shift + Rechtsklick auf Spieler)
+  social: true         # /friends /settings (Freunde, Geschenke, Einstellungen)
+  unknownkiller: true  # versteckt den Killer-Namen bei Unsichtbarkeit
+  minisk: true         # .sk-Skripte, /discord, /store, /minisk
+  chatitem: true       # [i] im Chat zeigt das Item in der Hand (Farben, Name, Verzauberungen)
+  messages: true       # /nm - Op-Menue fuer farbige Server-Nachrichten (frueher NeptuneMessages)
+  whitelist: true      # /ncw - Command-Whitelist + Rechte pro LuckPerms-Rang (braucht LuckPerms)
+  access: true         # /naccess - welche Befehle duerfen Spieler pro Welt-Kategorie nutzen
+  book: true           # /book - Buch schreiben und als Befehl speichern
+  chat: true           # /nchat - Spam-Schutz und Wortfilter
+  crates: true         # /ncrates - Crates, Keys, Animationen
+  guard: true          # /nguard /nguardregion - Welt-Regeln, Hardcore, Regionen
+  tab: true            # /ntab - TAB-Header/Footer pro Welt
+  simpleverse: true    # /mv /mvtp /tp /svtp /lobby /setlobby - Welten, getrennte Inventare, Portale
+  clans: true          # /clan - Clans (Tag in TAB/Chat ueber PlaceholderAPI %clan_tag%)
+  pets: true           # /np - Pets (nur OPs)
+  koth: true           # /koth - King of the Hill (Menue, Wand, Zeiten, Belohnungen, %koth_...%)
+  pvp: true            # Duelle, Party, Kits, Kitroom, Trash, Stats, Map-Reset (/duel /party /kits /kitroom /trash /stats /pvpadmin)
+  staff: true          # /survival /creative /spec /adventure /tempmute /unmute /tp2 /nop /nrank
+  worlds: false        # AUS, weil es sich mit simpleverse ueberschneidet (/spawn /lobby, OP/Gamemode/Chat pro Welt)
+
+# Beim ersten Start Daten der alten Einzel-Plugins (plugins/NeptunAH usw.) in den neuen Ordner kopieren.
+migrate-old-data: true
